@@ -1,0 +1,77 @@
+Build me a full-stack online multiplayer drawing and guessing game (like Pictionary).
+
+Tech Stack:
+- Frontend: React + Tailwind CSS + Framer Motion (for animations).
+- Backend: Node.js + Express + Socket.io + MongoDB (via Mongoose) for real-time and persistence.
+- Authentication: JWT-based signup/login.
+- Project must run smoothly on:
+  • Replit (development).
+  • Local machine using `npm install && npm run dev`.
+  • Render (production deployment).
+
+Core Features:
+1. Authentication:
+   - Signup with email, username, and password.
+   - Login with JWT authentication.
+   - Store users in MongoDB.
+   - Persist sessions with localStorage in frontend.
+   - Show profile (username, friend list, games played, wins).
+
+2. Friends System:
+   - Ability to search for other players by username/email.
+   - Send/accept/reject friend requests.
+   - Show list of friends with online/offline status.
+   - Option to invite a friend directly into a game room.
+
+3. Online Status:
+   - Show when a player is online (connected to Socket.io).
+   - Update status in real-time when they disconnect/reconnect.
+   - Display this in the friend list.
+
+4. Game Flow:
+   - Players can either:
+     • Create private room (invite friends).
+     • Join with room code.
+     • Join public lobby (matchmaking).
+   - Gameplay:
+     • One player is Drawer, others guess.
+     • Drawer sees secret word from random word list.
+     • Drawer gets canvas tools (color, brush size, clear).
+     • Guessers type guesses in chat.
+     • Correct guesser + drawer earn points.
+     • Round ends when guessed correctly or timer expires.
+     • Rotate drawer role.
+   - Scoreboard:
+     • Track round scores.
+     • Track overall wins in user profile.
+
+5. Chat System:
+   - Real-time chat in game.
+   - Correct guesses highlighted.
+   - Private messaging between friends outside the game.
+
+6. UI/UX:
+   - Modern dark theme with vibrant colors (blue, pink, purple).
+   - Smooth animations (player join/leave, round transitions, scoreboard updates).
+   - Responsive design for desktop + mobile.
+
+7. Deployment:
+   - Backend: Express + Socket.io server deployed to Render.
+   - Frontend: React app built and served via:
+     • Either Express static hosting OR deploy separately on Vercel/Netlify and connect to Render backend.
+   - CORS + Socket.io configured for production.
+   - README must include:
+     • Running locally (`npm run dev` with concurrently).
+     • Running on Replit (single "Run" button).
+     • Deployment steps on Render (backend) + Vercel/Netlify (frontend).
+
+Structure:
+- `server/` → Node.js backend with Express, Socket.io, JWT auth, MongoDB models.
+- `client/` → React frontend with Tailwind + Framer Motion.
+- Shared socket events for drawing, guessing, chat, online status, friends, etc.
+- Use `dotenv` for secrets (JWT secret, MongoDB URI).
+- Include clear README instructions.
+
+Make sure:
+- Authentication, friends, and online status fully integrate with the game.
+- Works out of the box on Replit, locally, and after deployment on Render.
