@@ -1,9 +1,44 @@
-import { useState } from "react";
+import { useEffect } from "react";
+import { useLocation } from "wouter";
 import { AuthCard } from "@/components/AuthCard";
+import { useAuth } from "@/lib/auth";
+import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 
 export default function Home() {
-  const [, setIsAuthenticated] = useState(false);
+  const { login, signup, user } = useAuth();
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (user) {
+      setLocation("/dashboard");
+    }
+  }, [user, setLocation]);
+
+  const handleLogin = async (email: string, password: string) => {
+    try {
+      await login(email, password);
+    } catch (error: any) {
+      toast({
+        title: "Login Failed",
+        description: error.message || "Invalid credentials",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleSignup = async (email: string, username: string, password: string) => {
+    try {
+      await signup(email, username, password);
+    } catch (error: any) {
+      toast({
+        title: "Signup Failed",
+        description: error.message || "Could not create account",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -35,16 +70,7 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <AuthCard
-            onLogin={(email, password) => {
-              console.log("Login:", email, password);
-              setIsAuthenticated(true);
-            }}
-            onSignup={(email, username, password) => {
-              console.log("Signup:", email, username, password);
-              setIsAuthenticated(true);
-            }}
-          />
+          <AuthCard onLogin={handleLogin} onSignup={handleSignup} />
         </motion.div>
       </div>
     </div>
